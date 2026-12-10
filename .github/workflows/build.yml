@@ -14,7 +14,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential ccache curl flex git libelf-dev libssl-dev python3 unzip zip zstd
+          sudo apt-get install -y bc bison build-essential ccache clang curl flex git libelf-dev libssl-dev lld llvm python3 unzip zip zstd
 
       - name: Run build script
         run: |
@@ -25,4 +25,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: reVeniR-1.1-cepheus-A16-KSUN-3.4.2-SUSFS-2.4.0
-          path: "*.zip"
+          path: "**/*.zip"
