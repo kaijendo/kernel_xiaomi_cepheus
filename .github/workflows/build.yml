@@ -1,1 +1,28 @@
+name: Build reVeniR 1.1 Kernel
+on:
+  workflow_dispatch:
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kernel source
+        uses: actions/checkout@v4
+        with:
+          ref: revenir-1.1-a16-susfs-2.4.0
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex git libelf-dev libssl-dev python3 unzip zip zstd
+
+      - name: Run build script
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload kernel zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: reVeniR-1.1-cepheus-A16-KSUN-3.4.2-SUSFS-2.4.0
+          path: "*.zip"
